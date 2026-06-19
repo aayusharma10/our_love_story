@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Baby Forever</title>
+  <style>
+    :root {
+      --bg1: #ffe3ef;
+      --bg2: #ffd6a5;
+      --card: rgba(255, 255, 255, 0.78);
+      --text: #4a2c3d;
+      --pink: #ff5f9e;
+      --pink-dark: #e6397a;
+      --shadow: 0 20px 60px rgba(255, 95, 158, 0.22);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.9), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(255,255,255,0.55), transparent 25%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      overflow-x: hidden;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .float {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 22px;
+      opacity: 0.45;
+      animation: drift linear infinite;
+    }
+
+    @keyframes drift {
+      from { transform: translateY(110vh) rotate(0deg); }
+      to { transform: translateY(-20vh) rotate(360deg); }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: min(920px, 100%);
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.65);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: clamp(20px, 4vw, 40px);
+      text-align: center;
+      animation: popIn 700ms cubic-bezier(.2,.9,.2,1);
+    }
+
+    @keyframes popIn {
+      from { transform: translateY(16px) scale(0.98); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: #7a1f50;
+    }
+
+    .subtitle {
+      margin: 0 0 24px;
+      font-size: clamp(1rem, 2vw, 1.1rem);
+      opacity: 0.85;
+    }
+
+    .message {
+      width: min(720px, 100%);
+      margin: 0 auto 28px;
+      font-size: clamp(1.02rem, 2.1vw, 1.16rem);
+      line-height: 1.9;
+      text-align: left;
+      background: rgba(255,255,255,0.5);
+      border-radius: 24px;
+      padding: 22px 22px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.6);
+    }
+
+    .question {
+      margin: 8px 0 18px;
+      font-size: clamp(1.3rem, 3vw, 1.8rem);
+      font-weight: 800;
+      color: #8f215d;
+    }
+
+    .buttons {
+      position: relative;
+      width: min(520px, 100%);
+      margin: 0 auto;
+      min-height: 160px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 16px 30px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease, left 180ms ease, top 180ms ease;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+      position: absolute;
+      user-select: none;
+    }
+
+    .yes {
+      background: linear-gradient(135deg, #ff7ab6, #ff4d8d);
+      color: white;
+      left: 50%;
+      top: 42px;
+      transform: translateX(-60%);
+      z-index: 3;
+    }
+
+    .yes:hover { transform: translateX(-60%) scale(1.05); }
+
+    .no {
+      background: linear-gradient(135deg, #fff, #ffe8f1);
+      color: #a03b67;
+      left: 50%;
+      top: 42px;
+      transform: translateX(12%);
+      z-index: 2;
+    }
+
+    .no:hover { transform: translateX(12%) scale(1.03); }
+
+    .hint {
+      margin-top: 108px;
+      font-size: 0.96rem;
+      opacity: 0.75;
+    }
+
+    .hidden { display: none !important; }
+
+    .reveal {
+      margin-top: 26px;
+      display: grid;
+      place-items: center;
+      gap: 18px;
+      animation: fadeUp 700ms ease both;
+    }
+
+    @keyframes fadeUp {
+      from { transform: translateY(10px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .scene {
+      width: min(760px, 100%);
+      border-radius: 28px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #ffeef6, #fff7fb 55%, #ffe0ea);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.65), 0 18px 40px rgba(255,95,158,0.15);
+      padding: 18px;
+    }
+
+    .caption {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #8e245f;
+    }
+
+    .sparkles {
+      font-size: 1.2rem;
+      letter-spacing: 0.2em;
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      50% { transform: scale(1.06); opacity: 0.8; }
+    }
+
+    svg { width: 100%; height: auto; display: block; }
+
+    .bubble {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: rgba(255,255,255,0.72);
+      padding: 12px 16px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      font-weight: 700;
+      color: #8b2e5d;
+      z-index: 2;
+    }
+
+    @media (max-width: 560px) {
+      .message { text-align: left; padding: 18px; }
+      .buttons { min-height: 190px; }
+      .yes, .no { width: calc(50% - 10px); max-width: 190px; padding: 15px 18px; }
+      .no { transform: translateX(0); }
+      .yes { transform: translateX(0); }
+      .hint { margin-top: 128px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="float" id="float"></div>
+  <div class="bubble">made with love 💖</div>
+
+  <main class="card">
+    <h1>My favorite person in the whole world</h1>
+    <p class="subtitle">Read this with a soft smile, because it comes straight from my heart.</p>
+
+    <div class="message" aria-label="love message">
+      My love, every day with you feels warmer, brighter, and more beautiful than the last. You make my heart feel calm and excited at the same time, and I still catch myself smiling when I think about you. You are not just pretty in the way the world sees beauty — you are pretty in the way your kindness, your laugh, your softness, and your presence make everything around you feel special. To me, you are the prettiest, cutest, and most beautiful girl in the world, and that is not just my love talking, it is my truth.
+      <br><br>
+      I want to hold your hand through every happy day, every random little moment, and every future dream we build together. I want a life where I get to choose you again and again, where I get to love you loudly, protect your heart gently, and make you feel cherished every single day. You are my comfort, my joy, my luck, and my home. I love you so much, and I want to marry you because forever feels sweeter when it is with you.
+    </div>
+
+    <div id="askBlock">
+      <div class="question">Will you be my baby forever?</div>
+
+      <div class="buttons" id="buttonWrap">
+        <button class="btn yes" id="yesBtn">Yes 💍</button>
+        <button class="btn no" id="noBtn">No</button>
+        <div class="hint">Choose carefully… the wrong button is very stubborn 😌</div>
+      </div>
+    </div>
+
+    <section id="reveal" class="reveal hidden" aria-live="polite">
+      <div class="scene">
+        <svg viewBox="0 0 900 420" role="img" aria-label="cute date illustration">
+          <defs>
+            <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="#ffe6f2" />
+              <stop offset="100%" stop-color="#fff8fb" />
+            </linearGradient>
+            <linearGradient id="table" x1="0" x2="1">
+              <stop offset="0%" stop-color="#ffbfd6" />
+              <stop offset="100%" stop-color="#ff8bb7" />
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="8" result="b"/>
+              <feMerge>
+                <feMergeNode in="b"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <rect width="900" height="420" fill="url(#sky)" rx="28" />
+          <circle cx="120" cy="86" r="38" fill="#ffd1e3" filter="url(#glow)">
+            <animate attributeName="cy" values="86;78;86" dur="3s" repeatCount="indefinite" />
+          </circle>
+          <circle cx="790" cy="88" r="28" fill="#ffe7a7" filter="url(#glow)">
+            <animate attributeName="cy" values="88;80;88" dur="2.8s" repeatCount="indefinite" />
+          </circle>
+
+          <path d="M0 305 C150 250, 290 260, 450 300 C620 342, 760 348, 900 300 L900 420 L0 420 Z" fill="#ffd6e6"/>
+          <rect x="250" y="250" width="400" height="36" rx="18" fill="url(#table)"/>
+          <rect x="312" y="286" width="18" height="90" rx="9" fill="#d96a94"/>
+          <rect x="570" y="286" width="18" height="90" rx="9" fill="#d96a94"/>
+
+          <!-- Left person -->
+          <circle cx="330" cy="185" r="44" fill="#ffd7c2" />
+          <path d="M292 181 C302 141, 357 133, 372 171 C364 159, 340 156, 330 160 C321 154, 303 159, 292 181 Z" fill="#5b2f24"/>
+          <circle cx="315" cy="187" r="4" fill="#4a2c3d"/>
+          <circle cx="346" cy="187" r="4" fill="#4a2c3d"/>
+          <path d="M321 205 C332 216, 343 216, 352 205" stroke="#c45b72" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M285 260 C300 230, 360 230, 375 260 L390 330 L270 330 Z" fill="#ffd0df"/>
+          <path d="M300 260 L285 330" stroke="#ff9abc" stroke-width="14" stroke-linecap="round"/>
+          <path d="M365 260 L380 330" stroke="#ff9abc" stroke-width="14" stroke-linecap="round"/>
+          <path d="M380 245 L440 215" stroke="#ffd7c2" stroke-width="16" stroke-linecap="round"/>
+          <path d="M440 215 L488 230" stroke="#ffd7c2" stroke-width="16" stroke-linecap="round"/>
+
+          <!-- Right person -->
+          <circle cx="575" cy="185" r="44" fill="#ffd7c2" />
+          <path d="M538 186 C548 140, 606 138, 618 179 C606 160, 583 154, 571 160 C560 153, 544 161, 538 186 Z" fill="#5b2f24"/>
+          <circle cx="560" cy="187" r="4" fill="#4a2c3d"/>
+          <circle cx="591" cy="187" r="4" fill="#4a2c3d"/>
+          <path d="M565 205 C576 217, 587 217, 596 205" stroke="#c45b72" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M530 260 C545 230, 605 230, 620 260 L635 330 L515 330 Z" fill="#ffe0e8"/>
+          <path d="M545 260 L530 330" stroke="#ff9abc" stroke-width="14" stroke-linecap="round"/>
+          <path d="M610 260 L625 330" stroke="#ff9abc" stroke-width="14" stroke-linecap="round"/>
+          <path d="M530 245 L490 225" stroke="#ffd7c2" stroke-width="16" stroke-linecap="round"/>
+          <path d="M490 225 L452 230" stroke="#ffd7c2" stroke-width="16" stroke-linecap="round"/>
+
+          <!-- Food and feeding motion -->
+          <ellipse cx="470" cy="230" rx="22" ry="16" fill="#fff5c7"/>
+          <circle cx="465" cy="226" r="5" fill="#ffb300">
+            <animate attributeName="cy" values="226;214;226" dur="1.9s" repeatCount="indefinite" />
+          </circle>
+          <circle cx="476" cy="224" r="5" fill="#ff7ab6">
+            <animate attributeName="cy" values="224;212;224" dur="1.9s" repeatCount="indefinite" />
+          </circle>
+          <path d="M470 230 C515 220, 535 205, 545 192" stroke="#ff9abc" stroke-width="7" fill="none" stroke-linecap="round">
+            <animate attributeName="d" values="M470 230 C515 220, 535 205, 545 192; M470 230 C510 214, 530 200, 545 192; M470 230 C515 220, 535 205, 545 192" dur="1.9s" repeatCount="indefinite" />
+          </path>
+
+          <!-- Hearts -->
+          <path d="M434 110 C430 98, 414 96, 408 107 C402 96, 386 98, 382 110 C378 123, 392 133, 408 146 C424 133, 438 123, 434 110 Z" fill="#ff6fa9">
+            <animate attributeName="transform" values="translate(0 0); translate(0 -6); translate(0 0)" dur="2s" repeatCount="indefinite" />
+          </path>
+          <path d="M498 110 C494 98, 478 96, 472 107 C466 96, 450 98, 446 110 C442 123, 456 133, 472 146 C488 133, 502 123, 498 110 Z" fill="#ff8cc2">
+            <animate attributeName="transform" values="translate(0 0); translate(0 -6); translate(0 0)" dur="2.2s" repeatCount="indefinite" />
+          </path>
+        </svg>
+      </div>
+      <div class="caption">
+        Yayyyy! Forever with you sounds like the happiest dream. <span class="sparkles">✦ 💖 ✦</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const askBlock = document.getElementById('askBlock');
+    const reveal = document.getElementById('reveal');
+    const buttonWrap = document.getElementById('buttonWrap');
+
+    const noTexts = [
+      'Please 🥺',
+      'Please na 🥹',
+      "Don't click here please",
+      'Choose Yes 💕',
+      'You know you want to say Yes 😌',
+      'Last chance… Yes? 💍'
+    ];
+
+    let noClicks = 0;
+
+    function randomizeNoPosition() {
+      const wrapRect = buttonWrap.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+      const maxX = Math.max(0, wrapRect.width - btnRect.width - 10);
+      const maxY = Math.max(0, wrapRect.height - btnRect.height - 10);
+      const x = Math.random() * maxX;
+      const y = Math.random() * Math.max(20, maxY - 18);
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+      noBtn.style.transform = 'none';
+    }
+
+    noBtn.addEventListener('mouseenter', () => {
+      if (window.innerWidth > 700) randomizeNoPosition();
+    });
+
+    noBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      noBtn.textContent = noTexts[Math.min(noClicks, noTexts.length - 1)];
+      noClicks += 1;
+      randomizeNoPosition();
+      noBtn.animate([
+        { transform: 'scale(1)' },
+        { transform: 'scale(1.08)' },
+        { transform: 'scale(1)' }
+      ], { duration: 240, easing: 'ease-out' });
+    });
+
+    yesBtn.addEventListener('click', () => {
+      askBlock.classList.add('hidden');
+      reveal.classList.remove('hidden');
+      createSparkles();
+    });
+
+    function createHearts() {
+      const float = document.getElementById('float');
+      const hearts = ['💗','💖','💞','💕','💘'];
+      for (let i = 0; i < 18; i++) {
+        const s = document.createElement('span');
+        s.className = 'heart';
+        s.textContent = hearts[i % hearts.length];
+        s.style.left = `${Math.random() * 100}vw`;
+        s.style.animationDuration = `${8 + Math.random() * 10}s`;
+        s.style.animationDelay = `${Math.random() * 6}s`;
+        s.style.fontSize = `${16 + Math.random() * 20}px`;
+        float.appendChild(s);
+      }
+    }
+
+    function createSparkles() {
+      const scene = document.querySelector('.scene');
+      const sparkles = ['✨','💖','✨','💫','✨'];
+      for (let i = 0; i < 12; i++) {
+        const el = document.createElement('div');
+        el.textContent = sparkles[i % sparkles.length];
+        el.style.position = 'absolute';
+        el.style.left = `${Math.random() * 92 + 4}%`;
+        el.style.top = `${Math.random() * 76 + 8}%`;
+        el.style.fontSize = `${16 + Math.random() * 12}px`;
+        el.style.pointerEvents = 'none';
+        el.style.animation = `pulse ${1.1 + Math.random() * 1.2}s ease-in-out infinite`;
+        scene.appendChild(el);
+      }
+    }
+
+    createHearts();
+    randomizeNoPosition();
+    window.addEventListener('resize', () => {
+      if (!reveal.classList.contains('hidden')) return;
+      randomizeNoPosition();
+    });
+  </script>
+</body>
+</html>
